@@ -7,7 +7,7 @@
 **Hi there my gorgeous friend <img src="assets/hello.gif" height="20px" alt="Hello">**
 <br/>
 My name is SarbaNanda,
-I'm a Budddhist Monk and MERN Stack Web Developer from CHT in 🇧🇩 Bangladesh.
+I'm a Buddhist Monk and MERN Stack Web Developer from CHT in 🇧🇩 Bangladesh.
 I am more interested in Buddhism and Buddhist literature.
 I would like to work on it in the future and desire to do something related to Buddhism on digital platform.
 I practice coding in my spare time and I believe that I have acquired enough coding knowledge to run a job.
@@ -131,12 +131,12 @@ Released under [MIT](/LICENSE) by [@snbhante](https://github.com/snbhante).
 
 <div align="center">
 
-**Let's connect and chat!</h3>**
+**Let's connect and chat!**
 
-  <P>
+  <p>
     <a href="mailto:snbhante@gmail.com" alt="Contact me"><img src="https://raw.githubusercontent.com/jayehernandez/jayehernandez/3f5402efef9a0ae89211a6e04609558e862ca616/readme/mail-fill.svg"></a>
     <a href="https://snbhante.github.io" alt="My Portfolio"><img src="https://raw.githubusercontent.com/jayehernandez/jayehernandez/3f5402efef9a0ae89211a6e04609558e862ca616/readme/external-link-line.svg"></a>
-  </P>
+  </p>
   
   <img src="https://raw.githubusercontent.com/jayehernandez/jayehernandez/dcd7447c179f5a1131590b6ccba2223e879ab655/readme/bottom.svg" alt="Bottom SVG">
 
