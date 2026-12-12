@@ -55,12 +55,12 @@ def iso_duration_to_minutes(value: str) -> str:
     if not match:
         return value
     hours, minutes, seconds = match.groups()
-    total_minutes = int(hours or 0) * 60 + int(minutes or 0)
-    if total_minutes == 0 and seconds:
-        return f"0:{int(seconds):02d}"
-    if hours:
-        return f"{total_minutes}:{int(seconds or 0):02d}"
-    return f"{total_minutes}:{int(seconds or 0):02d}"
+    h = int(hours or 0)
+    m = int(minutes or 0)
+    s = int(seconds or 0)
+    if h:
+        return f"{h}:{m:02d}:{s:02d}"
+    return f"{m}:{s:02d}"
 
 
 def get_channel_stats():
@@ -91,7 +91,9 @@ def get_latest_video():
     if not items:
         return {"date": "N/A", "title": "N/A", "duration": "N/A", "views": "N/A"}
 
-    video_id = items[0]["id"]["videoId"]
+    video_id = items[0].get("id", {}).get("videoId")
+    if not video_id:
+        return {"date": "N/A", "title": "N/A", "duration": "N/A", "views": "N/A"}
     video_data = fetch_json(
         api_url(
             "videos",
@@ -99,7 +101,8 @@ def get_latest_video():
             id=video_id,
         )
     )
-    details = video_data.get("items", [{}])[0]
+    video_items = video_data.get("items", [])
+    details = video_items[0] if video_items else {}
     snippet = details.get("snippet", {})
     content = details.get("contentDetails", {})
     stats = details.get("statistics", {})
@@ -131,18 +134,21 @@ def get_latest_playlist():
 
 
 def get_latest_community_post():
-    data = fetch_json(
-        api_url(
-            "activities",
-            part="snippet",
-            channelId=CHANNEL_ID,
-            maxResults="10",
+    try:
+        data = fetch_json(
+            api_url(
+                "activities",
+                part="snippet",
+                channelId=CHANNEL_ID,
+                maxResults="10",
+            )
         )
-    )
+    except RuntimeError:
+        return {"text": "N/A", "date": "N/A"}
     for item in data.get("items", []):
         snippet = item.get("snippet", {})
         if snippet.get("type") == "community":
-            text = snippet.get("text", "N/A")
+            text = snippet.get("text") or snippet.get("description") or snippet.get("title") or "N/A"
             return {
                 "text": text,
                 "date": iso_to_date(snippet.get("publishedAt", "")),
@@ -189,7 +195,7 @@ def update_readme():
 
     pattern = r"<!-- YOUTUBE_STATS:START -->.*?<!-- YOUTUBE_STATS:END -->"
     updated_readme, replacements = re.subn(
-        pattern, stats_block, readme, count=1, flags=re.DOTALL
+        pattern, lambda _: stats_block, readme, count=1, flags=re.DOTALL
     )
     if replacements != 1:
         raise RuntimeError("README YouTube stats markers were not found exactly once")
